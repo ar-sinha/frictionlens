@@ -1,0 +1,138 @@
+[
+  {
+    "page": "paylo-clean.html",
+    "brand": "paylo",
+    "variant": "clean",
+    "defects": []
+  },
+  {
+    "page": "paylo-v1.html",
+    "brand": "paylo",
+    "variant": "v1",
+    "defects": [
+      "vague_headline",
+      "low_contrast_cta",
+      "long_form"
+    ]
+  },
+  {
+    "page": "paylo-v2.html",
+    "brand": "paylo",
+    "variant": "v2",
+    "defects": [
+      "jargon_sub",
+      "cta_below_fold",
+      "no_social_proof"
+    ]
+  },
+  {
+    "page": "paylo-v3.html",
+    "brand": "paylo",
+    "variant": "v3",
+    "defects": [
+      "competing_ctas",
+      "missing_alt",
+      "tiny_tap_targets"
+    ]
+  },
+  {
+    "page": "paylo-v4.html",
+    "brand": "paylo",
+    "variant": "v4",
+    "defects": [
+      "wall_of_text",
+      "no_social_proof",
+      "low_contrast_cta"
+    ]
+  },
+  {
+    "page": "paylo-v5.html",
+    "brand": "paylo",
+    "variant": "v5",
+    "defects": [
+      "vague_headline",
+      "jargon_sub",
+      "competing_ctas",
+      "long_form"
+    ]
+  },
+  {
+    "page": "paylo-v6.html",
+    "brand": "paylo",
+    "variant": "v6",
+    "defects": [
+      "cta_below_fold",
+      "missing_alt",
+      "tiny_tap_targets",
+      "wall_of_text"
+    ]
+  },
+  {
+    "page": "brewline-clean.html",
+    "brand": "brewline",
+    "variant": "clean",
+    "defects": []
+  },
+  {
+    "page": "brewline-v1.html",
+    "brand": "brewline",
+    "variant": "v1",
+    "defects": [
+      "vague_headline",
+      "low_contrast_cta",
+      "long_form"
+    ]
+  },
+  {
+    "page": "brewline-v2.html",
+    "brand": "brewline",
+    "variant": "v2",
+    "defects": [
+      "jargon_sub",
+      "cta_below_fold",
+      "no_social_proof"
+    ]
+  },
+  {
+    "page": "brewline-v3.html",
+    "brand": "brewline",
+    "variant": "v3",
+    "defects": [
+      "competing_ctas",
+      "missing_alt",
+      "tiny_tap_targets"
+    ]
+  },
+  {
+    "page": "brewline-v4.html",
+    "brand": "brewline",
+    "variant": "v4",
+    "defects": [
+      "wall_of_text",
+      "no_social_proof",
+      "low_contrast_cta"
+    ]
+  },
+  {
+    "page": "brewline-v5.html",
+    "brand": "brewline",
+    "variant": "v5",
+    "defects": [
+      "vague_headline",
+      "jargon_sub",
+      "competing_ctas",
+      "long_form"
+    ]
+  },
+  {
+    "page": "brewline-v6.html",
+    "brand": "brewline",
+    "variant": "v6",
+    "defects": [
+      "cta_below_fold",
+      "missing_alt",
+      "tiny_tap_targets",
+      "wall_of_text"
+    ]
+  }
+]

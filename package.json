@@ -1,0 +1,33 @@
+{
+  "name": "frictionlens",
+  "version": "0.1.0",
+  "description": "Paste a URL, get the friction points on your landing page, each pinned to the exact element and verified against the DOM.",
+  "type": "module",
+  "bin": {
+    "frictionlens": "./bin/frictionlens.js"
+  },
+  "scripts": {
+    "audit": "tsx src/cli.ts",
+    "mcp": "tsx src/mcp.ts",
+    "eval": "tsx evals/run.ts",
+    "eval:build": "tsx evals/build-planted.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@google/genai": "^3.6.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.63.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

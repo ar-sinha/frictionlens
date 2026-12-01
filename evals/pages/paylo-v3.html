@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paylo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1d2230;background:#fff}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 6vw}nav .logo{font-weight:800;font-size:20px;color:#2f5bea}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}nav a{color:#1d2230;text-decoration:none;padding:10px 4px;display:inline-block}
+nav ul.tiny a{font-size:10px;padding:0 1px;line-height:12px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding:56px 6vw 64px}
+h1{font-size:52px;line-height:1.1;margin:0 0 18px;letter-spacing:-.02em}.sub{font-size:20px;color:#4a5163;margin:0 0 28px;max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.note{color:#6b7280;font-size:14px}
+.btn{display:inline-block;padding:14px 22px;border-radius:10px;font-weight:700;text-decoration:none}
+.btn.primary{background:#2f5bea;color:#fff}.btn.secondary{border:1.5px solid #c9ced8;color:#1d2230}
+.btn.primary[data-defect="low_contrast_cta"]{background:#e9ecf1;color:#c4c9d2}
+.hero img{width:100%;height:auto;border-radius:16px}
+.wall{font-size:15px;color:#4a5163;max-width:40em}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:64px 6vw;background:#f7f8fa}
+.features h3{margin:0 0 8px;font-size:20px}.features p{margin:0;color:#4a5163}
+.proof{padding:56px 6vw;text-align:center}.logos-label{color:#6b7280;font-size:14px;margin:0 0 14px}.logos{display:flex;justify-content:center;gap:40px;font-weight:700;color:#5b6170;font-size:18px;flex-wrap:wrap}
+.proof blockquote{font-size:22px;max-width:32em;margin:36px auto 0}.proof cite{display:block;font-size:15px;color:#6b7280;font-style:normal;margin-top:10px}
+.signup{padding:64px 6vw;background:#0f172a;color:#fff;text-align:center}.signup h2{font-size:34px;margin:0 0 20px}
+form{display:grid;gap:12px;max-width:420px;margin:0 auto}input{padding:13px 14px;border-radius:9px;border:1px solid #334155;font:inherit;background:#fff;color:#111}
+form .btn{border:0;cursor:pointer;font:inherit;font-weight:700}
+footer{padding:28px 6vw;color:#6b7280;font-size:14px}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding:32px 20px}h1{font-size:36px}.features{grid-template-columns:1fr;padding:40px 20px}nav{padding:14px 20px}nav ul{gap:10px}.hero img{order:-1}
+}
+</style></head><body>
+<nav><span class="logo">Paylo</span><ul class="tiny" data-defect="tiny_tap_targets"><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#signup">Log in</a></li></ul></nav>
+<section class="hero"><div>
+<h1>Send invoices that get paid in 2 days, not 30</h1>
+<p class="sub">Paylo is invoicing for freelancers. Create an invoice in a minute, and clients pay by card or bank transfer from a single link.</p>
+<div class="ctas" data-defect="competing_ctas"><a href="#" class="btn primary">Start free trial</a><a href="#" class="btn primary">Book a demo</a><a href="#" class="btn primary">Watch the video</a><a href="#" class="btn primary">See pricing</a></div></div><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'560'%20height%3D'360'%3E%3Crect%20width%3D'560'%20height%3D'360'%20rx%3D'16'%20fill%3D'%23eef0f4'%2F%3E%3Crect%20x%3D'40'%20y%3D'40'%20width%3D'300'%20height%3D'24'%20rx%3D'6'%20fill%3D'%232f5bea'%20opacity%3D'.8'%2F%3E%3Crect%20x%3D'40'%20y%3D'84'%20width%3D'480'%20height%3D'14'%20rx%3D'4'%20fill%3D'%23c9ced8'%2F%3E%3Crect%20x%3D'40'%20y%3D'110'%20width%3D'420'%20height%3D'14'%20rx%3D'4'%20fill%3D'%23c9ced8'%2F%3E%3Crect%20x%3D'40'%20y%3D'160'%20width%3D'220'%20height%3D'150'%20rx%3D'10'%20fill%3D'%23dde2ea'%2F%3E%3Crect%20x%3D'280'%20y%3D'160'%20width%3D'240'%20height%3D'150'%20rx%3D'10'%20fill%3D'%23dde2ea'%2F%3E%3C%2Fsvg%3E"  data-defect="missing_alt" width="560" height="360"></section>
+<section class="features" id="features"><div><h3>Invoice in 60 seconds</h3><p>Pick a client, add line items, send. Templates remember your rates.</p></div><div><h3>Get paid faster</h3><p>Card, UPI and bank transfer from one link. Automatic reminders do the chasing.</p></div><div><h3>Taxes sorted</h3><p>GST and VAT calculated for you, with exports your accountant will like.</p></div></section>
+<section class="proof"><p class="logos-label">Trusted by people working with</p><div class="logos"><span>Upwork</span><span>Toptal</span><span>Contra</span><span>Fiverr Pro</span></div>
+       <blockquote>"I used to wait six weeks for some clients. Now most pay the same week."<cite>Meera Iyer, brand designer</cite></blockquote></section>
+
+<section class="signup" id="signup"><h2>Create your first invoice</h2>
+<form onsubmit="return false"><input aria-label="Email" placeholder="Email"><button class="btn primary">Create your first invoice</button></form>
+<p id="pricing" style="color:#cbd5e1;font-size:15px;margin-top:18px">Free for 5 invoices a month, then $9/month</p></section>
+<footer>&copy; 2026 Paylo. A test page for FrictionLens evals.</footer>
+</body></html>
