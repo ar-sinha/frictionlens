@@ -1,0 +1,9 @@
+{
+  "name": "frictionlens",
+  "version": "0.1.0",
+  "description": "Audit a landing page (public or localhost) for conversion and UX friction. Every finding is pinned to a real element and verified against the DOM.",
+  "author": { "name": "Aayush Rajesh Sinha", "url": "https://github.com/ar-sinha" },
+  "homepage": "https://github.com/ar-sinha/frictionlens",
+  "license": "MIT",
+  "keywords": ["ux", "cro", "landing-page", "accessibility", "audit"]
+}

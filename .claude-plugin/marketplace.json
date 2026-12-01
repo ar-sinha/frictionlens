@@ -1,0 +1,7 @@
+{
+  "name": "frictionlens",
+  "owner": { "name": "Aayush Rajesh Sinha" },
+  "plugins": [
+    { "name": "frictionlens", "source": "./", "description": "Grounded landing page and UX audits inside Claude Code." }
+  ]
+}
