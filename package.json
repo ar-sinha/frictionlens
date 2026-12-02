@@ -9,6 +9,7 @@
   },
   "scripts": {
     "audit": "tsx src/cli.ts",
+    "qa": "tsx src/qa/cli.ts",
     "mcp": "tsx src/mcp.ts",
     "eval": "tsx evals/run.ts",
     "eval:build": "tsx evals/build-planted.ts",
