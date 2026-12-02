@@ -1,0 +1,77 @@
+# Run a FrictionLens QA test from the Actions tab: Actions > "QA run" > Run workflow > paste a URL.
+# The report is saved as a downloadable artifact and published to GitHub Pages (gh-pages branch).
+name: QA run
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Website to test (public, https://...)"
+        required: true
+      viewport:
+        description: "Screen"
+        type: choice
+        options: [desktop, mobile]
+        default: desktop
+      steps:
+        description: "Clicks (max 30)"
+        default: "15"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qa-pages
+  cancel-in-progress: false
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    container: mcr.microsoft.com/playwright:v1.63.0-noble
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      TARGET_URL: ${{ inputs.url }}
+      VIEWPORT: ${{ inputs.viewport }}
+      STEPS: ${{ inputs.steps }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install
+        run: npm ci --ignore-scripts
+
+      - name: Run the agent
+        run: |
+          case "$TARGET_URL" in https://*|http://*) ;; *) echo "URL must start with http:// or https://"; exit 1;; esac
+          n=$(( ${STEPS:-15} > 30 ? 30 : ${STEPS:-15} ))
+          npx tsx src/qa/cli.ts "$TARGET_URL" --steps "$n" $( [ "$VIEWPORT" = mobile ] && echo --mobile ) --out out
+          echo "RUN_DIR=$(ls -d out/qa-* | head -1)" >> "$GITHUB_ENV"
+
+      - name: Save report as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frictionlens-report
+          path: ${{ env.RUN_DIR }}
+
+      - name: Publish to GitHub Pages branch
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config --global user.name "frictionlens-bot"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          name=$(basename "$RUN_DIR")
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            git fetch --depth 1 origin gh-pages && git worktree add site origin/gh-pages && (cd site && git checkout -B gh-pages)
+          else
+            git worktree add --detach site && (cd site && git checkout --orphan gh-pages && git rm -rfq . )
+          fi
+          mkdir -p site/runs && rm -rf "site/runs/$name" && cp -r "$RUN_DIR" "site/runs/$name" && rm -rf "site/runs/$name/video"
+          touch site/.nojekyll
+          npx tsx scripts/pages-index.ts site "${{ github.repository }}"
+          cd site && git add -A && git commit -qm "QA report: $name" && git push -q origin gh-pages
+          owner="${GITHUB_REPOSITORY%%/*}"; repo="${GITHUB_REPOSITORY#*/}"
+          echo "PAGE_URL=https://${owner,,}.github.io/$repo/runs/$name/" >> "$GITHUB_ENV"
+
+      - name: Summary
+        if: always()
+        run: |
+          { [ -n "$RUN_DIR" ] && cat "$RUN_DIR/summary.md"; echo; echo "Report: ${PAGE_URL:-download the frictionlens-report artifact above}"; } >> "$GITHUB_STEP_SUMMARY"
