@@ -1,0 +1,84 @@
+{
+  "startUrl": "https://iob.bank.in/",
+  "viewport": "desktop",
+  "startedAt": "2026-12-02T17:44:02.474Z",
+  "finishedAt": "2026-12-02T17:46:49.411Z",
+  "steps": [
+    {
+      "index": 0,
+      "action": {
+        "kind": "goto",
+        "url": "https://iob.bank.in/"
+      },
+      "label": "Open https://iob.bank.in/",
+      "urlBefore": "",
+      "urlAfter": "https://www.iob.bank.in/en/",
+      "title": "Indian Overseas Bank: Personal Banking | One Stop Banking Solution - IOB",
+      "screenshot": "shots/step-00.png",
+      "bugIds": [
+        "B1"
+      ],
+      "ms": 52217
+    },
+    {
+      "index": 1,
+      "action": {
+        "kind": "click",
+        "url": "https://www.iob.bank.in/en/",
+        "role": "link",
+        "name": "Skip to Main Content",
+        "nth": 0
+      },
+      "label": "Click link \"Skip to Main Content\"",
+      "urlBefore": "https://www.iob.bank.in/en/",
+      "urlAfter": "https://www.iob.bank.in/en/",
+      "title": "Indian Overseas Bank: Personal Banking | One Stop Banking Solution - IOB",
+      "screenshot": "shots/step-01.png",
+      "box": {
+        "x": -1,
+        "y": -1,
+        "w": 16,
+        "h": 16
+      },
+      "bugIds": [],
+      "ms": 5087,
+      "note": "Could not click: locator.click: Timeout 5000ms exceeded."
+    }
+  ],
+  "bugs": [
+    {
+      "kind": "console_error",
+      "severity": 1,
+      "title": "Third-party script logs an error",
+      "detail": "Connecting to 'https://stats.g.doubleclick.net/g/collect?v=2&tid=G-CX9029SF81&cid=1387580253.1796233449&gtm=45je6c10v9101894994za208zd9101894994xf1&rcb=7&aip=1&dma=0&gcd=13l3l3l3l1l1&npa=0&frm=0&tag_exp=115938465~115938469~120213116~120385422~121246026~121246034~123785232' violates the following Content Security Policy directive: \"connect-src 'self' https://public-privacyopsuat.iob.bank.in https:/\n  at www.googletagmanager.com/gtag/js",
+      "signature": "console|Connecting to 'https://stats.g.doubleclick.net/g/collect' violates the following Content Security Policy directive: \"connect-src 'self' https://public-privacyopsuat.iob.bank.in https://privacycentre.i",
+      "thirdParty": true,
+      "id": "B1",
+      "url": "https://www.iob.bank.in/en/",
+      "viewport": "desktop",
+      "action": {
+        "kind": "goto",
+        "url": "https://iob.bank.in/"
+      },
+      "stepIndex": 0,
+      "screenshot": "shots/B1.png",
+      "status": "confirmed",
+      "replays": {
+        "tried": 2,
+        "reproduced": 2
+      }
+    }
+  ],
+  "skipped": [],
+  "pagesVisited": [
+    "https://www.iob.bank.in/en/"
+  ],
+  "settings": {
+    "maxSteps": 15,
+    "replays": 3,
+    "paceMs": 1500,
+    "linkChecks": 12,
+    "viewport": "desktop"
+  },
+  "video": "session.webm"
+}

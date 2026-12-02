@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrictionLens QA: iob.bank.in</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14171f;--mute:#5f6675;--line:#e3e6ec;--acc:#e0118a;--hi:#c62828;--md:#b26a00;--lo:#5f6675;--ok:#1b7f4b}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaef;--mute:#9aa1ae;--line:#2a2f3a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 64px}h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:36px 0 12px}
+.sub{color:var(--mute);margin:0 0 20px}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.kpi b{display:block;font-size:26px}.kpi span{color:var(--mute);font-size:13px}
+.bug{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}.bug.flaky,.bug.unverified{opacity:.85}
+.bug header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px}.bug h3{margin:8px 0 2px;font-size:17px}
+.sev{padding:2px 8px;border-radius:99px;color:#fff;font-weight:700}.s3{background:var(--hi)}.s2{background:var(--md)}.s1{background:var(--lo)}
+.status{padding:2px 8px;border-radius:99px;border:1px solid var(--line)}.confirmed .status{border-color:var(--ok);color:var(--ok)}
+.tp{color:var(--mute)}.id{margin-left:auto;color:var(--mute)}.where{color:var(--mute);font-size:13px;margin:0 0 8px;word-break:break-all}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12.5px;margin:8px 0}
+.bug img{max-width:100%;max-height:520px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:8px;margin-top:6px}details summary{cursor:pointer;color:var(--mute);margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px}
+.step img{width:100%;border-radius:6px;border:1px solid var(--line)}.step .n{color:var(--mute)}.step .b a{color:var(--acc);margin-right:6px}
+video{width:100%;border-radius:12px;border:1px solid var(--line);background:#000}
+table{border-collapse:collapse;width:100%;font-size:13px}td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}
+.note{color:var(--mute);font-size:13px}
+</style></head><body><div class="wrap">
+<h1>iob.bank.in</h1>
+<p class="sub">FrictionLens QA run · desktop · 1 actions on 1 pages in 2.8 min · 2026-12-02 17:44 UTC</p>
+<div class="kpis">
+  <div class="kpi"><b>0</b><span>confirmed bugs (reproduced in a fresh browser)</span></div>
+  <div class="kpi"><b>0</b><span>high severity</span></div>
+  <div class="kpi"><b>0</b><span>flaky, shown separately</span></div>
+  <div class="kpi"><b>1</b><span>third-party issues</span></div>
+  <div class="kpi"><b>0</b><span>controls skipped by safety rules</span></div>
+</div>
+<p class="note">Read-only run: the agent never typed into a field or submitted a form, stayed on iob.bank.in, followed robots.txt and paused between actions. A bug is only marked confirmed if a fresh browser reproduced it at least twice.</p>
+
+
+<h2>Confirmed bugs</h2>
+<p class="note">None confirmed.</p>
+
+
+<h2>Third-party issues</h2><p class="note">Errors from analytics, chat widgets and other vendors' code. Real, but owned by someone else.</p>
+  <article class="bug confirmed" id="B1">
+    <header><span class="sev s1">Low</span><span class="status">Reproduced 2/2</span><span class="tp">third-party</span><span class="id">B1 · step 0</span></header>
+    <h3>Third-party script logs an error</h3>
+    <p class="where">https://www.iob.bank.in/en/</p>
+    <pre class="ev">Connecting to &#39;https://stats.g.doubleclick.net/g/collect?v=2&amp;tid=G-CX9029SF81&amp;cid=1387580253.1796233449&amp;gtm=45je6c10v9101894994za208zd9101894994xf1&amp;rcb=7&amp;aip=1&amp;dma=0&amp;gcd=13l3l3l3l1l1&amp;npa=0&amp;frm=0&amp;tag_exp=115938465~115938469~120213116~120385422~121246026~121246034~123785232&#39; violates the following Content Security Policy directive: &quot;connect-src &#39;self&#39; https://public-privacyopsuat.iob.bank.in https:/
+  at www.googletagmanager.com/gtag/js</pre>
+    <p class="fix"><b>Fix:</b> Check what logs this error. It usually means a widget or API call is failing for every visitor.</p>
+    <a href="shots/B1.png" target="_blank"><img loading="lazy" src="shots/B1.png" alt="Screenshot for B1"></a>
+    <details><summary>Playwright test that reproduces it</summary><pre class="code">import { test, expect } from &quot;@playwright/test&quot;;
+
+// B1: Third-party script logs an error
+test.use({ viewport: { width: 1440, height: 900 } });
+
+test(&quot;Third-party script logs an error&quot;, async ({ page }) =&gt; {
+  const errors: string[] = [];
+  page.on(&quot;console&quot;, (m) =&gt; m.type() === &quot;error&quot; &amp;&amp; errors.push(m.text()));
+  await page.goto(&quot;https://www.iob.bank.in/en/&quot;);
+  await page.waitForTimeout(1500);
+  expect(errors).toEqual([]);
+});</pre></details>
+  </article>
+
+<h2>Session recording</h2><video src="session.webm" controls muted playsinline></video>
+
+<h2>Timeline</h2>
+<div class="steps"><div class="step"><a href="shots/step-00.png" target="_blank"><img loading="lazy" src="shots/step-00.png" alt="Step 0"></a>
+  <div><span class="n">0.</span> Open https://iob.bank.in/</div><div class="n">Indian Overseas Bank: Personal Banking | One Stop Banking Solution - I</div>
+  <div class="b"><a href="#B1">B1</a></div></div><div class="step"><a href="shots/step-01.png" target="_blank"><img loading="lazy" src="shots/step-01.png" alt="Step 1"></a>
+  <div><span class="n">1.</span> Click link &quot;Skip to Main Content&quot;</div><div class="n">Indian Overseas Bank: Personal Banking | One Stop Banking Solution - I</div>
+  <div class="n">Could not click: locator.click: Timeout 5000ms exceeded.</div></div></div>
+
+
+</div></body></html>
