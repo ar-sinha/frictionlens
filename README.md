@@ -1,6 +1,25 @@
 # FrictionLens
 
-**Paste a URL and get the friction points on your landing page. Each one is pinned to the exact element, and none is shown unless it checks out against the page.**
+**An AI QA agent for live websites. Give it a URL and it clicks through the site like a careful user, finds what's broken, and reports only bugs it can reproduce in a fresh browser, each with a screenshot, a fix and a Playwright test.**
+
+```bash
+npm install
+npx tsx src/qa/cli.ts https://example.com --mobile --steps 25
+```
+
+It is read-only by design, so it is safe to point at production: it never types into a field or submits a form, stays on the start site, follows robots.txt, pauses between actions, and skips anything that could change state (pay, transfer, delete, log out, apply). If the site starts blocking it, it stops.
+
+**What it catches:** JavaScript crashes, console errors, failing API calls, links to 404s, buttons that do nothing, broken images, pages that scroll sideways on phones, raw template text such as "undefined%", forms posting over HTTP, mixed content, unlabeled form fields, and pages with no mobile viewport.
+
+**Why trust it:** code decides what is a bug, not a model. Every click is recorded as a replayable action, and a bug is only "confirmed" if it reproduces at least 2 of 3 times in a fresh browser. Flaky ones are shown separately. Third-party errors (analytics, chat widgets) are kept apart from the site's own.
+
+The report (`reports/qa-<site>-<viewport>-<time>/index.html`) has the confirmed bugs, the step-by-step timeline with screenshots, the session video, and the list of controls it deliberately skipped.
+
+---
+
+## Per-screen design audit
+
+The original FrictionLens: paste a URL and get the friction points on the page. Each one is pinned to the exact element, and none is shown unless it checks out against the page.
 
 Most AI page analyzers are confident and wrong. They quote headlines that aren't on the page, ask for CTAs that already exist, and give advice that fits any site. In one study GPT-4o's raw usability audit was right about a third of the time ([arXiv 2506.16345](https://arxiv.org/html/2506.16345v1)). In a [test of 11 commercial analyzers](https://www.crazyegg.com/blog/ai-landing-page-analyzers/), the best scored 5 out of 15.
 

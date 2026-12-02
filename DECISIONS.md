@@ -2,6 +2,20 @@
 
 What I tried, what I chose, and why. Newest first.
 
+## 2026-12-02
+
+**Pivot from landing-page auditor to QA agent.** Landing pages are a narrow slice of the web, and a static screenshot can't tell you that a button does nothing. The auditor stays as the per-screen design check; the new core walks the site.
+
+**Demo on real production sites, not a test app.** A bug found on a site real customers use is worth ten planted ones. That forces the agent to be safe by construction: read-only (never types, never submits), same site only, robots.txt honoured, a pause between actions, and a blocklist for anything that changes state (pay, transfer, delete, log out, apply). It stops if the site starts returning 403/429.
+
+**Code decides what is a bug, not the model.** Oracles: uncaught exceptions, console errors, failed requests, 404 pages, broken links (HEAD then GET), dead clicks (no navigation, no request, no DOM change), broken images, sideways scroll on mobile, template leaks like "undefined%", insecure forms, mixed content, unlabeled fields, missing mobile viewport. Third-party errors are kept but reported separately.
+
+**No bug without a replay.** Every action is stored as role + accessible name + index, so a fresh browser can repeat it. A bug is confirmed if it reproduces at least 2 of 3 times, flaky if 1, and hidden in "seen once" if 0. Each confirmed bug ships with a Playwright test.
+
+**One root cause, one bug.** A 404 reached by clicking and the same link flagged by the link checker are merged, as are a broken image and its failed request. A button that throws an error is reported as the error, not as a dead click.
+
+**Precision on real sites, recall on planted bugs.** On real sites every reported bug is checked by hand (precision). Nobody knows a real site's full bug list, so recall needs a set of known, planted bugs.
+
 ## 2026-12-01
 
 **Free models only.** I can't pay for API usage, so the default critic is Google's free Gemini tier, with Claude as an optional provider. The cost column in evals is what each run *would* cost at paid list prices, computed from real token counts. The Gemini client is set to one attempt, so a free-tier 429 stops the run instead of retrying.
