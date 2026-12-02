@@ -24,6 +24,8 @@ export interface QaOptions {
   linkChecks?: number;
   headed?: boolean;
   log?: (line: string) => void;
+  /** Called after each step with its screenshot, for live views. */
+  onStep?: (step: Step) => void;
 }
 
 const UA = {
@@ -159,6 +161,8 @@ export async function runQa(startUrl: string, o: QaOptions): Promise<QaRun> {
 
   const browser = await chromium.launch({
     headless: !o.headed,
+    // Small containers (free hosting tiers) have a tiny /dev/shm and no GPU.
+    args: ["--disable-dev-shm-usage", "--disable-gpu"],
     ...(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {}),
   });
   const run: QaRun = {
@@ -268,6 +272,10 @@ export async function runQa(startUrl: string, o: QaOptions): Promise<QaRun> {
       return ids;
     };
 
+    const pushStep = (st: Step) => {
+      run.steps.push(st);
+      o.onStep?.(st);
+    };
     const snap = async (i: number) => {
       const f = `shots/step-${String(i).padStart(2, "0")}.png`;
       await page.screenshot({ path: path.join(o.outDir, f) }).catch(() => {});
@@ -284,7 +292,7 @@ export async function runQa(startUrl: string, o: QaOptions): Promise<QaRun> {
       // A start page that won't load is the site refusing us (bot wall, geo-block) or down, not a bug we can report.
       run.stopReason = `The start page returned ${startStatus ?? "no response"}. The site is down or refusing automated browsers from this network, so nothing was tested and no bugs are reported.`;
       log(run.stopReason);
-      run.steps.push({ index: 0, action: { kind: "goto", url: startUrl }, label: `Open ${startUrl}`, urlBefore: "", urlAfter: page.url(), title: await page.title().catch(() => ""), screenshot: await snap(0), bugIds: [], ms: Date.now() - t0 });
+      pushStep({ index: 0, action: { kind: "goto", url: startUrl }, label: `Open ${startUrl}`, urlBefore: "", urlAfter: page.url(), title: await page.title().catch(() => ""), screenshot: await snap(0), bugIds: [], ms: Date.now() - t0 });
       await ctx.close();
       run.finishedAt = new Date().toISOString();
       return run;
@@ -292,7 +300,7 @@ export async function runQa(startUrl: string, o: QaOptions): Promise<QaRun> {
     await dismissOverlays(page);
     let { ids, probe: pr } = await inspectPage(0, { kind: "goto", url: startUrl });
     if (pr) ids.push(...(await checkLinks(pr, 0)));
-    run.steps.push({ index: 0, action: { kind: "goto", url: startUrl }, label: `Open ${startUrl}`, urlBefore: "", urlAfter: page.url(), title: pr?.title ?? "", screenshot: await snap(0), bugIds: ids, ms: Date.now() - t0 });
+    pushStep({ index: 0, action: { kind: "goto", url: startUrl }, label: `Open ${startUrl}`, urlBefore: "", urlAfter: page.url(), title: pr?.title ?? "", screenshot: await snap(0), bugIds: ids, ms: Date.now() - t0 });
     visitedPaths.add(new URL(page.url()).pathname + new URL(page.url()).search);
     run.pagesVisited.push(page.url());
 
@@ -378,7 +386,7 @@ export async function runQa(startUrl: string, o: QaOptions): Promise<QaRun> {
           stepIds.push(...(await checkLinks(pr, i)));
         }
       }
-      run.steps.push({ index: i, action, label, urlBefore: here, urlAfter: page.url(), title: pr?.title ?? "", screenshot: await snap(i), box, bugIds: [...new Set(stepIds)], ms: Date.now() - ts, note });
+      pushStep({ index: i, action, label, urlBefore: here, urlAfter: page.url(), title: pr?.title ?? "", screenshot: await snap(i), box, bugIds: [...new Set(stepIds)], ms: Date.now() - ts, note });
     }
 
     const video = page.video();

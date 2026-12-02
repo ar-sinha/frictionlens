@@ -3,3 +3,4 @@ reports/
 .env
 evals/results/*.json
 !evals/results/.gitkeep
+runs/

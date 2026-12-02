@@ -7,6 +7,8 @@ npm install
 npx tsx src/qa/cli.ts https://example.com --mobile --steps 25
 ```
 
+**Web app:** `npm run web` and open http://localhost:7860. Paste a URL, watch the agent click through the site live, and read the report when it finishes. To host it for free, deploy the repo on Render as a Blueprint (`render.yaml`, Docker, free plan). Render generates an `ACCESS_CODE` so strangers can't use your server.
+
 It is read-only by design, so it is safe to point at production: it never types into a field or submits a form, stays on the start site, follows robots.txt, pauses between actions, and skips anything that could change state (pay, transfer, delete, log out, apply). If the site starts blocking it, it stops.
 
 **What it catches:** JavaScript crashes, console errors, failing API calls, links to 404s, buttons that do nothing, broken images, pages that scroll sideways on phones, raw template text such as "undefined%", forms posting over HTTP, mixed content, unlabeled form fields, and pages with no mobile viewport.

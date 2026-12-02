@@ -1,0 +1,12 @@
+# One-click deploy on Render: Dashboard > New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: frictionlens
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: ACCESS_CODE
+        generateValue: true
+      - key: MAX_STEPS
+        value: "25"
