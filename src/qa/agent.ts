@@ -194,6 +194,7 @@ export async function runQa(startUrl: string, o: QaOptions): Promise<QaRun> {
     const checkedLinks = new Set<string>();
     const frontier: string[] = []; // pages with untried candidates, for backtracking
     let blockedHits = 0;
+    const reprobed = new Set<string>();
 
     const addSignals = async (signals: Signal[], step: number, action: Action | undefined, pageUrl: string) => {
       const ids: string[] = [];
@@ -285,8 +286,14 @@ export async function runQa(startUrl: string, o: QaOptions): Promise<QaRun> {
     // Step 0: land on the start page.
     log(`Opening ${startUrl} (${vp})`);
     const t0 = Date.now();
-    await page.goto(startUrl, { waitUntil: "domcontentloaded", timeout: 30000 }).catch((e) => log(`  load error: ${String(e.message).split("\n")[0]}`));
+    await page.goto(startUrl, { waitUntil: "domcontentloaded", timeout: 60000 }).catch((e) => log(`  load error: ${String(e.message).split("\n")[0]}`));
     await settle(page);
+    // Slow sites (or a far-away server) may still be drawing; wait until there is something to click.
+    for (let k = 0; k < 6; k++) {
+      const n = await probe(page).then((r) => r.candidates.length).catch(() => 0);
+      if (n >= 5) break;
+      await page.waitForTimeout(2500);
+    }
     const startStatus = rec.documentStatus;
     if (startStatus === null || startStatus >= 400) {
       // A start page that won't load is the site refusing us (bot wall, geo-block) or down, not a bug we can report.
@@ -328,6 +335,14 @@ export async function runQa(startUrl: string, o: QaOptions): Promise<QaRun> {
         .filter((x) => x.s > 0)
         .sort((a, b) => b.s - a.s);
 
+      if (!options.length && !reprobed.has(here)) {
+        // The page may have finished loading since the last look, or a click changed it. Look once more.
+        reprobed.add(here);
+        await page.waitForTimeout(2000);
+        pr = await probe(page).catch(() => null);
+        i--;
+        continue;
+      }
       if (!options.length) {
         const back = frontier.pop();
         if (!back) {

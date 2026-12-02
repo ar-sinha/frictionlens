@@ -46,7 +46,20 @@ export class Recorder {
       // Failed resource loads also print a console line; the response handler reports those with more detail.
       if (/Failed to load resource/i.test(text)) return;
       const loc = m.location()?.url ?? "";
-      const third = loc ? isThirdParty(loc, this.startUrl) : false;
+      const csp = /Content Security Policy/i.test(text);
+      const third = !csp && loc ? isThirdParty(loc, this.startUrl) : false;
+      if (csp) {
+        const blocked = text.match(/(?:Connecting to|Loading the (?:script|image|stylesheet|font)|Refused to \w+ (?:the )?[a-z ]*?)\s*'([^']+)'/i)?.[1] ?? "";
+        this.signals.push({
+          kind: "console_error",
+          severity: 1,
+          title: "Site's own Content Security Policy blocks something it loads",
+          detail: text.slice(0, 400),
+          signature: `csp|${norm(blocked || text)}`,
+          thirdParty: false,
+        });
+        return;
+      }
       this.signals.push({
         kind: "console_error",
         severity: third ? 1 : 2,

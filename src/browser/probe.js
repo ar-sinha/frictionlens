@@ -48,6 +48,7 @@
     const role = roleOf(el);
     const name = nameOf(el);
     if (!name || role === "generic") continue;
+    if (/^skip (to|navigation)/i.test(name)) continue; // accessibility skip links are hidden until focused
     const key = role + "|" + name;
     const nth = seen.get(key) || 0;
     seen.set(key, nth + 1);
