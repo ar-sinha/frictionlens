@@ -279,7 +279,16 @@ export async function runQa(startUrl: string, o: QaOptions): Promise<QaRun> {
     const t0 = Date.now();
     await page.goto(startUrl, { waitUntil: "domcontentloaded", timeout: 30000 }).catch((e) => log(`  load error: ${String(e.message).split("\n")[0]}`));
     await settle(page);
-    if (rec.documentStatus === 403 || rec.documentStatus === 429) blockedHits++;
+    const startStatus = rec.documentStatus;
+    if (startStatus === null || startStatus >= 400) {
+      // A start page that won't load is the site refusing us (bot wall, geo-block) or down, not a bug we can report.
+      run.stopReason = `The start page returned ${startStatus ?? "no response"}. The site is down or refusing automated browsers from this network, so nothing was tested and no bugs are reported.`;
+      log(run.stopReason);
+      run.steps.push({ index: 0, action: { kind: "goto", url: startUrl }, label: `Open ${startUrl}`, urlBefore: "", urlAfter: page.url(), title: await page.title().catch(() => ""), screenshot: await snap(0), bugIds: [], ms: Date.now() - t0 });
+      await ctx.close();
+      run.finishedAt = new Date().toISOString();
+      return run;
+    }
     await dismissOverlays(page);
     let { ids, probe: pr } = await inspectPage(0, { kind: "goto", url: startUrl });
     if (pr) ids.push(...(await checkLinks(pr, 0)));

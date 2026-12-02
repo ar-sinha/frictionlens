@@ -127,6 +127,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td{border-top:1px solid
 </div>
 <p class="note">Read-only run: the agent never typed into a field or submitted a form, stayed on ${esc(host)}, followed robots.txt and paused between actions. A bug is only marked confirmed if a fresh browser reproduced it at least twice.</p>
 
+${run.stopReason ? `<p class="kpi" style="border-color:var(--md)"><b style="font-size:16px">Run stopped</b>${esc(run.stopReason)}</p>` : ""}
 <h2>Confirmed bugs</h2>
 ${confirmed.length ? confirmed.map(card).join("") : `<p class="note">None confirmed.</p>`}
 ${firstParty("flaky").length ? `<h2>Flaky (reproduced sometimes)</h2>${firstParty("flaky").map(card).join("")}` : ""}
@@ -153,6 +154,7 @@ export function renderQaMarkdown(run: QaRun): string {
   return [
     `# QA run: ${run.startUrl} (${run.viewport})`,
     ``,
+    ...(run.stopReason ? [`**Run stopped:** ${run.stopReason}`, ``] : []),
     `${run.steps.length - 1} actions, ${run.pagesVisited.length} pages, ${c.length} confirmed first-party bugs.`,
     ``,
     ...c.map((b) => `- **${sevLabel(b.severity)}** ${b.title} (${b.id}, reproduced ${b.replays?.reproduced}/${b.replays?.tried})\n  ${b.url}\n  ${b.detail.split("\n")[0]}`),

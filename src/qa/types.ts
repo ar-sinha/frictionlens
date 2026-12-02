@@ -107,5 +107,7 @@ export interface QaRun {
   skipped: { label: string; reason: string }[];
   pagesVisited: string[];
   video?: string;
+  /** Set when the run could not test the site at all. */
+  stopReason?: string;
   settings: Record<string, unknown>;
 }
