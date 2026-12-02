@@ -68,8 +68,8 @@ jobs:
           touch site/.nojekyll
           npx tsx scripts/pages-index.ts site "${{ github.repository }}"
           cd site && git add -A && git commit -qm "QA report: $name" && git push -q origin gh-pages
-          owner="${GITHUB_REPOSITORY%%/*}"; repo="${GITHUB_REPOSITORY#*/}"
-          echo "PAGE_URL=https://${owner,,}.github.io/$repo/runs/$name/" >> "$GITHUB_ENV"
+          owner=$(echo "${GITHUB_REPOSITORY%%/*}" | tr '[:upper:]' '[:lower:]'); repo="${GITHUB_REPOSITORY#*/}"
+          echo "PAGE_URL=https://${owner}.github.io/$repo/runs/$name/" >> "$GITHUB_ENV"
 
       - name: Summary
         if: always()
